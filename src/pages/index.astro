@@ -9,9 +9,9 @@ import SpinningCube from '../components/SpinningCube.astro'
 import { PROJECT_DATA } from '../data'
 ---
 
-<Layout>
+<Layout bodyClass="scrollbar scrollbar__vertical">
 	<HomeHeader />
-	<main class="page__mainContent">
+	<main class="page__mainContent global__contentPadding">
 		<ul class="page__projectList">
 			<For each={PROJECT_DATA} children={(it, index) => (
 				// @ts-ignore

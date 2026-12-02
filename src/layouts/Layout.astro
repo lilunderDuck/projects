@@ -1,3 +1,11 @@
+---
+interface Props {
+	bodyClass?: string
+}
+
+const props = Astro.props as Props
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -9,7 +17,7 @@
 		<link href="/base.css" rel="stylesheet">
 		<title>Duck's project index</title>
 	</head>
-	<body class="scrollbar scrollbar__vertical">
+	<body class={props.bodyClass}>
 		<slot />
 	</body>
 </html>

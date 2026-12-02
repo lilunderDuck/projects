@@ -10,6 +10,7 @@ import ProjectItem from "../components/ProjectItem.astro"
 // ...
 import { PROJECT_DATA } from "../data"
 import { ProjectType, type AnyProjectStat, type IProjectGroupStat, type IProjectStat } from "../../common"
+import BackToHomeButton from "../components/BackToHomeButton.astro"
 
 export const getStaticPaths = (() => {
   return PROJECT_DATA.map(it => ({
@@ -25,34 +26,41 @@ type Props = AnyProjectStat
 const props = Astro.props as Props
 ---
 
-<Layout>
-  <ProjectHeader {...props} />
-  <main class="page__main global__contentPadding">
-    <Show when={props.description.length != 0}>
-      <ProjectSection name="Basically" class="page__longDesc">
-        <MarkdownText text={props.longDescription} />
-      </ProjectSection>
-    </Show>
-    <Show when={props.projectType === ProjectType.PROJECT}>
-      <ProjectSection name="Project stats" class="page__section">
-        <ProjectStatTable {...props as IProjectStat} />
-      </ProjectSection>
-    </Show>
-    <Show when={props.projectType === ProjectType.GROUP}>
-      <ProjectSection name="This group consist of..." class="page__groupSection">
-        <ul class="page__subProjectList scrollbar scrollbar__vertical">
-          <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
-            <ProjectItem {...it} __index={index} />
-          )} />
-        </ul>
-      </ProjectSection>
-    </Show>
+<Layout bodyClass="page__noScrollbar">
+  <BackToHomeButton />
+  <main class="page__main">
+    <ProjectHeader {...props} />
+    <div class="global__contentPadding">
+      <Show when={props.description.length != 0}>
+        <ProjectSection name="Basically" class="page__longDesc">
+          <MarkdownText text={props.longDescription} />
+        </ProjectSection>
+      </Show>
+      <Show when={props.projectType === ProjectType.PROJECT}>
+        <ProjectSection name="Project stats" class="page__section">
+          <ProjectStatTable {...props as IProjectStat} />
+        </ProjectSection>
+      </Show>
+      <Show when={props.projectType === ProjectType.GROUP}>
+        <ProjectSection name="This group consist of..." class="page__groupSection">
+          <ul class="page__subProjectList scrollbar scrollbar__vertical">
+            <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
+              <ProjectItem {...it} __index={index} />
+            )} />
+          </ul>
+        </ProjectSection>
+      </Show>
+    </div>
   </main>
 </Layout>
 
 <style is:global>
   .page__longDesc > p:not(:last-child) {
     margin-bottom: 20px;
+  }
+
+  .page__noScrollbar::-webkit-scrollbar {
+    display: none;
   }
 </style>
 

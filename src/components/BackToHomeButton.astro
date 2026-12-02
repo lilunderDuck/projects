@@ -1,0 +1,39 @@
+---
+interface Props {
+  label?: string
+  href?: string
+}
+
+const props = Astro.props as Props
+---
+
+<div class="button__root">
+  <a data-link-no-color class="button__backButton" href={props.href ?? "../"}>
+    {props.label ?? "Back to home"}
+  </a>
+</div>
+
+<style>
+  .button__root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-left: 2rem;
+    margin-top: 20px;
+    z-index: 10;
+  }
+
+  .button__backButton {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--mantle);
+    font-size: 1.5rem;
+    padding-inline: 10px;
+    padding-block: 5px;
+    opacity: 0.6;
+    &:hover {
+      opacity: 1;
+    }
+  }
+</style>
