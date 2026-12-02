@@ -1,4 +1,4 @@
-import { formatPath, ShellExec } from "../src/utils"
+import { formatPath, ShellExec } from "../common"
 import { LOGGER } from "./discovery"
 
 export async function getTotalCommits(projectFolderPath: string) {

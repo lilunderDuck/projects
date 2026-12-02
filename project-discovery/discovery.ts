@@ -1,5 +1,5 @@
 import fs from "node:fs"
-import { formatPath, isFileOrDirExist, NotLog4j, readFile } from "./utils"
+import { formatPath, isFileOrDirExist, NotLog4j, readFile } from "../common"
 import { ProjectGroupMetadata, ProjectMetadata, ProjectType, type AnyProject, type AnyProjectStat, type IBaseProjectStat, type IProjectGroupStat, type IProjectStat, type ProjectGroupMetadataSchema } from "../common"
 import { getProjectLongDescription, parseOtherMarkdownPage } from "./markdownPages"
 import { getTotalCommits } from "./repoUtils"

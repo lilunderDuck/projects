@@ -38,3 +38,6 @@ pnpm-debug.log*
 # Finder (MacOS) folder config
 .DS_Store
 bun.lock
+
+
+discovery.json

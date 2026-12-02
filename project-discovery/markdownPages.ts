@@ -1,4 +1,4 @@
-import { formatPath, getEverythingFrom, readFile } from "../src/utils";
+import { formatPath, getEverythingFrom, readFile } from "../common";
 import { LOGGER } from "./discovery";
 
 export function parseOtherMarkdownPage(dotDuckFolderPath: string) {
