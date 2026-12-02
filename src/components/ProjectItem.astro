@@ -1,10 +1,11 @@
 ---
-import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, type ProjectMetadataSchema } from "../../common"
 import For from "./ui/For.astro"
 import MarkdownText from "./ui/MarkdownText.astro"
 import Tag from "./ui/Tag.astro"
+// ...
+import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, ProjectType, type AnyProjectStat } from "../../common"
 
-interface Props extends ProjectMetadataSchema {
+type Props = AnyProjectStat & {
   __index: number
 }
 
@@ -15,18 +16,20 @@ const TAGS = [{
   color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
 }]
 
-if (props.status) {
-  TAGS.push({
-    name: props.status,
-    color: PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).color
-  })
-}
+if (props.projectType === ProjectType.PROJECT) {
+  if (props.status) {
+    TAGS.push({
+      name: props.status,
+      color: PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).color
+    })
+  }
 
-if (props.id.startsWith("duck-project-index")) {
-  TAGS.push({
-    name: "Duck's project index",
-    color: "var(--pink)"
-  })
+  if (props.id.startsWith("duck-project-index")) {
+    TAGS.push({
+      name: "Duck's project index",
+      color: "var(--pink)"
+    })
+  }
 }
 ---
 
