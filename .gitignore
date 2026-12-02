@@ -39,5 +39,4 @@ pnpm-debug.log*
 .DS_Store
 bun.lock
 
-
 discovery.json
