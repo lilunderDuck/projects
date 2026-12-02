@@ -1,6 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro"
+import ProjectHeader from "../components/ProjectHeader.astro"
+// ...
 import { PROJECT_DATA } from "../data"
+import type { AnyProjectStat } from "../../common"
 
 export const getStaticPaths = (() => {
   return PROJECT_DATA.map(it => ({
@@ -10,7 +13,34 @@ export const getStaticPaths = (() => {
     props: it
   }))
 })
+
+type Props = AnyProjectStat
+
+const props = Astro.props as Props
 ---
 
 <Layout>
+  <ProjectHeader {...props} />
 </Layout>
+
+<style>
+  body {
+    user-select: none;
+    overflow-y: auto;
+    & pre {
+      font-size: 1.3rem;
+    }
+
+    & p, & ul, & table {
+      font-size: 1.5rem;
+    }
+
+    & h2 {
+      font-size: 2.3rem;
+    }
+
+    & h1 {
+      font-size: 2.375rem;
+    }
+  }
+</style>

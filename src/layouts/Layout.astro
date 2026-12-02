@@ -14,7 +14,7 @@
 	</body>
 </html>
 
-<style>
+<style is:global>
 	.scrollbar {
 		will-change: transform;
 		&::-webkit-scrollbar {
@@ -38,13 +38,11 @@
 		overflow-y: auto;
 	}
 
-	/* export const scrollbar__horizontal = css`
-		overflow-x: auto;
-	`
+	.global__contentPadding { 
+		padding-inline: 4rem; 
+	}
 
-	export const scrollbar__invs = css`
-		&::-webkit-scrollbar {
-			display: none;
-		}
-	` */
+  @media screen and (max-width: 820px) {
+    .global__contentPadding { padding-inline: 1rem; }
+  }
 </style>
