@@ -3,10 +3,12 @@ import Tag from "./ui/Tag.astro"
 import For from "./ui/For.astro"
 // ...
 import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, type IProjectStat } from "../../common"
+import Show from "./ui/Show.astro";
 
 type Props = IProjectStat
 
 const props = Astro.props as Props
+console.log(props)
 ---
 
 <table class="table__table">
@@ -40,17 +42,16 @@ const props = Astro.props as Props
       <th scope="row" class="table__category">Licence(s)</th>
       <td>
         <For each={props.licence} children={(it, index) => (
-          <Tag bgColor="var(--red)" slot="fallback">None</Tag>
           <p class="table__licenseRow">
-            {it.name ? (
-              <>
-                <a href={it.url} target="_blank">{it.name}</a>
-                {it.why}
-              </>
-            ) : <Tag bgColor="var(--red)" slot="fallback">None</Tag>}
+            <Show when={it.name !== ""} fallback={<Tag bgColor="var(--red)">None</Tag>}>
+              <a href={it.url} target="_blank">{it.name}</a>
+            </Show> 
+            {it.why}
             {index < props.licence!.length - 1 ? ", " : ""}
           </p>
-        )} />
+        )} fallback={
+          <Tag bgColor="var(--red)">None</Tag>
+        } />
       </td>
     </tr>
   </tbody>

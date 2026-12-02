@@ -10,11 +10,11 @@ const props = Astro.props as Props
 ---
 
 <header class="header__root">
-  <Show when={props.banner}>
-    <div class="header__bannerImg header__headerImgBorder" slot="fallback">
+  <Show when={props.banner} fallback={
+    <div class="header__bannerImg header__headerImgBorder">
       <div class="header__bannerImgDefault" />
     </div>
-
+  }>
     <img class="header__bannerImg header__headerImgBorder" src={`./assets/${props.banner}`} draggable={false} />
   </Show>
   <div class="header__headerShadow" />

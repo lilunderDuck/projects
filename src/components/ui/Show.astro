@@ -1,10 +1,10 @@
 ---
 interface Props {
   when: boolean | null | undefined | string | number
+  fallback?: astroHTML.JSX.Children
 }
 
 const props = Astro.props as Props
-console.log(props.when)
 ---
 
-{props.when ? <slot /> : <slot name="fallback" />}
+{props.when ? <slot /> : props.fallback}

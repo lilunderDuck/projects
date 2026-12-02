@@ -2,9 +2,10 @@
 interface Props<T extends any> {
   each: T[] | null | undefined
   children(it: T, index: number): any
+  fallback?: astroHTML.JSX.Children
 }
 
 const props = Astro.props as Props<any>
 ---
 
-{props.each ? props.each.map((it, index) => props.children(it, index)) : <slot name="fallback" />}
+{props.each ? props.each.map((it, index) => props.children(it, index)) : props.fallback}
