@@ -1,9 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro"
+import Show from "../components/ui/Show.astro"
+import For from "../components/ui/For.astro"
+import MarkdownText from "../components/ui/MarkdownText.astro"
 import ProjectHeader from "../components/ProjectHeader.astro"
+import ProjectSection from "../components/ProjectSection.astro"
+import ProjectStatTable from "../components/ProjectStatTable.astro"
+import ProjectItem from "../components/ProjectItem.astro"
 // ...
 import { PROJECT_DATA } from "../data"
-import type { AnyProjectStat } from "../../common"
+import { ProjectType, type AnyProjectStat, type IProjectGroupStat, type IProjectStat } from "../../common"
 
 export const getStaticPaths = (() => {
   return PROJECT_DATA.map(it => ({
@@ -21,7 +27,34 @@ const props = Astro.props as Props
 
 <Layout>
   <ProjectHeader {...props} />
+  <main class="page__main global__contentPadding">
+    <Show when={props.description.length != 0}>
+      <ProjectSection name="Basically" class="page__longDesc">
+        <MarkdownText text={props.longDescription} />
+      </ProjectSection>
+    </Show>
+    <Show when={props.projectType === ProjectType.PROJECT}>
+      <ProjectSection name="Project stats" class="page__section">
+        <ProjectStatTable {...props as IProjectStat} />
+      </ProjectSection>
+    </Show>
+    <Show when={props.projectType === ProjectType.GROUP}>
+      <ProjectSection name="This group consist of..." class="page__section">
+        <ul class="page__subProjectList">
+          <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
+            <ProjectItem {...it} __index={index} />
+          )} />
+        </ul>
+      </ProjectSection>
+    </Show>
+  </main>
 </Layout>
+
+<style is:global>
+  .page__longDesc > p:not(:last-child) {
+    margin-bottom: 20px;
+  }
+</style>
 
 <style>
   body {
@@ -41,6 +74,25 @@ const props = Astro.props as Props
 
     & h1 {
       font-size: 2.375rem;
+    }
+  }
+
+  .page__main {
+    padding-bottom: 15rem;
+  }
+
+  .page__section {
+    margin-bottom: 20px;
+    & > p:not(:last-child) {
+      margin-bottom: 20px;
+    }
+  }
+
+  .page__subProjectList {
+    padding-left: 0;
+    
+    & * {
+      font-size: 1.52rem !important;
     }
   }
 </style>

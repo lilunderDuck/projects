@@ -1,0 +1,99 @@
+---
+import Tag from "./ui/Tag.astro"
+import For from "./ui/For.astro"
+// ...
+import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, type IProjectStat } from "../../common"
+
+type Props = IProjectStat
+
+const props = Astro.props as Props
+---
+
+<table class="table__table">
+  <thead class="table__tableHead">
+    <tr>
+      <th scope="col" class="table__titleCateogry">Category</th>
+      <th scope="col">Stuff</th>
+    </tr>
+  </thead>
+  <tbody class="table__tableBody">
+    <tr>
+      <th scope="row" class="table__category">Kind of project</th>
+      <td>
+        <Tag bgColor={PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)}>{props.type}</Tag>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="table__category">Project status</th>
+      <td>
+        <Tag bgColor={PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).color}>{props.status}</Tag>
+        <p>{PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).description}</p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="table__category">Total commit</th>
+      <td>
+        {props.totalCommits}
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="table__category">Licence(s)</th>
+      <td>
+        <For each={props.licence} children={(it, index) => (
+          <Tag bgColor="var(--red)" slot="fallback">None</Tag>
+          <p class="table__licenseRow">
+            {it.name ? (
+              <>
+                <a href={it.url} target="_blank">{it.name}</a>
+                {it.why}
+              </>
+            ) : <Tag bgColor="var(--red)" slot="fallback">None</Tag>}
+            {index < props.licence!.length - 1 ? ", " : ""}
+          </p>
+        )} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<style>
+  .table__table {
+    width: 100%;
+    font-size: 1.5rem;
+    border-collapse: collapse;
+  }
+
+  .table__tableHead {
+    background-color: var(--surface1);
+  }
+
+  .table__titleCateogry {
+    width: 35%;
+  }
+
+  .table__tableBody {
+    text-align: left;
+    & > tr:nth-child(even) {
+      background-color: var(--base);
+    }
+    
+    & > tr:nth-child(odd) {
+      background-color: var(--surface0);
+    }
+
+    & tr > th, & tr > td {
+      padding-block: 5px;
+    }
+  }
+
+  .table__category {
+    padding-left: 2rem;
+    vertical-align: baseline;
+  }
+
+  .table__licenseRow {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+  }
+</style>

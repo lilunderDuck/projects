@@ -3,6 +3,11 @@ import { nonEmptyString, unionOf } from "../jsonValidate"
 
 type LicenceNameNone = null
 
+const licenceSchema = z.object({
+  name: nonEmptyString().or(z.literal(null)),
+  why: nonEmptyString().optional()
+})
+
 export const ProjectMetadata = z.object({
   type: unionOf("private", "public"),
   status: unionOf("active", "paused", "completed", "stopped"),
@@ -12,10 +17,7 @@ export const ProjectMetadata = z.object({
   description: nonEmptyString(),
   icon: nonEmptyString(),
   banner: nonEmptyString().optional(),
-  licence: z.array(z.object({
-    name: nonEmptyString().or(z.literal(null)),
-    why: nonEmptyString().optional()
-  })).optional()
+  licence: z.array(licenceSchema).optional()
 }, "Project metadata must be an object")
 
 export const ProjectGroupMetadata = z.object({
@@ -45,9 +47,12 @@ export interface IBaseProjectStat {
   pages: { path: string, content: string }[]
 }
 
-export interface IProjectStat extends IBaseProjectStat, ProjectMetadataSchema {
+export interface IProjectStat extends IBaseProjectStat, Omit<ProjectMetadataSchema, "licence"> {
   totalCommits: number
   projectType: ProjectType.PROJECT
+  licence: (z.infer<typeof licenceSchema> & {
+    url: string
+  })[]
 }
 
 export interface IProjectGroupStat extends IBaseProjectStat, ProjectGroupMetadataSchema {
