@@ -1,0 +1,75 @@
+<div class="cube__bound">
+  <div class="cube cube__bound">
+    <div class="cube__face cube__bound cube__top" />
+    <div class="cube__face cube__bound cube__right" />
+    <div class="cube__face cube__bound cube__bottom" />
+    <div class="cube__face cube__bound cube__left" />
+    <div class="cube__face cube__bound cube__front" />
+    <div class="cube__face cube__bound cube__back" />
+  </div>
+</div>
+
+<style>
+  .cube__bound {
+    width: 100px;
+    height: 100px;
+  }
+
+  .cube {
+    transform-style: preserve-3d;
+    animation: cube__spinningAnimation 20s linear infinite;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
+  }
+
+  .cube__face {
+    position: absolute;
+  }
+
+  .cube__top {
+    transform: rotateX(90deg);
+    margin-top: -50px;
+    background-color: #ffc75e;
+  }
+
+  .cube__right {
+    transform: rotateY(90deg);
+    margin-left: 50px;
+    background-color: #eb4334;
+  }
+
+  .cube__bottom {
+    transform: rotateX(-90deg);
+    margin-top: 50px;
+    background-color: #eb7134;
+  }
+
+  .cube__left {
+    transform: rotateY(-90deg);
+    margin-left: -50px;
+    background-color: #34b4eb;
+  }
+
+  .cube__front {
+    transform: translateZ(50px);
+    background-color: #ff78d0;
+  }
+
+  .cube__back {
+    transform: translateZ(-50px);
+    background-color: #ff5e81;
+  }
+
+  @keyframes cube__spinningAnimation {
+    0% {
+      transform: rotateX(-20deg) rotateY(20deg);
+    }
+
+    100% {
+      transform: rotateX(-20deg) rotateY(740deg);
+    }
+  }
+</style>

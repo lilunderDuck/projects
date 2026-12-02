@@ -5,6 +5,7 @@ node_modules
 out
 dist
 *.tgz
+.astro
 
 # code coverage
 coverage
@@ -14,6 +15,10 @@ coverage
 logs
 _.log
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # dotenv environment variable files
 .env

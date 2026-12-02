@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<link href="/base.css" rel="stylesheet">
+		<title>Duck's project index</title>
+	</head>
+	<body class="scrollbar scrollbar__vertical">
+		<slot />
+	</body>
+</html>
+
+<style>
+	.scrollbar {
+		will-change: transform;
+		&::-webkit-scrollbar {
+			width: 13px;
+			height: 13px;
+		}
+
+		&::-webkit-scrollbar-track {
+			background: var(--base);
+			border-radius: 6px;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background: var(--surface0);
+			border-radius: 6px;
+			border: 3px solid var(--base);
+		}
+	}
+
+	.scrollbar__vertical {
+		overflow-y: auto;
+	}
+
+	/* export const scrollbar__horizontal = css`
+		overflow-x: auto;
+	`
+
+	export const scrollbar__invs = css`
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	` */
+</style>

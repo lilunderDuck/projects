@@ -1,0 +1,23 @@
+---
+interface Props {
+  bgColor: string
+}
+
+const props = Astro.props as Props
+---
+
+<div class="tag" style={`--bg-color:${props.bgColor}`}>
+  <slot />
+</div>
+
+<style>
+  .tag {
+    user-select: none;
+    padding-inline: 10px;
+    padding-block: 2px;
+    border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--crust);
+    width: fit-content;
+  }
+</style>

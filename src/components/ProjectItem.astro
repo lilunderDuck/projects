@@ -1,0 +1,109 @@
+---
+import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, type ProjectMetadataSchema } from "../../common"
+import For from "./ui/For.astro"
+import MarkdownText from "./ui/MarkdownText.astro"
+import Tag from "./ui/Tag.astro"
+
+interface Props extends ProjectMetadataSchema {
+  __index: number
+}
+
+const props = Astro.props as Props
+
+const TAGS = [{
+  name: props.type as string,
+  color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
+}]
+
+if (props.status) {
+  TAGS.push({
+    name: props.status,
+    color: PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).color
+  })
+}
+
+if (props.id.startsWith("duck-project-index")) {
+  TAGS.push({
+    name: "Duck's project index",
+    color: "var(--pink)"
+  })
+}
+---
+
+<li class="item__root">
+  <div class="item__indexWrap">
+    <div class="item__indexNumber">
+      {props.__index + 1}
+    </div>
+    <img loading="lazy" height={68} class="item__icon" draggable={false} src={props.icon} alt="" />
+  </div>
+  <div>
+    <h2 class="item__titleWrap">
+      <a href={"./" + props.id}>
+        {props.title}
+      </a>
+    </h2>
+    <MarkdownText text={props.description} />
+    <div class="item__tagList">
+      <For each={TAGS} children={(it, index) => (
+        <Tag bgColor={it.color}>
+          {it.name}
+        </Tag>
+      )} />
+    </div>
+  </div>
+</li>
+
+<style>
+  .item__root {
+    list-style: none;
+    padding-inline: 10px;
+    padding-block: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border-radius: 6px;
+    &:hover {
+      background-color: var(--surface0);
+    }
+
+    & p {
+      font-size: 1.06rem;
+    }
+  }
+
+  .item__indexWrap {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .item__indexNumber {
+    font-size: 2rem;
+    width: 30px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .item__icon {
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .item__titleWrap {
+    margin-bottom: 5px;
+  }
+
+  .item__tagList {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+</style>

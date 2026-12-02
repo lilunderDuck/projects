@@ -1,0 +1,10 @@
+---
+interface Props {
+  when: boolean | null | undefined
+}
+
+const props = Astro.props as Props
+console.log(props.when)
+---
+
+{props.when ? <slot /> : <slot name="fallback" />}

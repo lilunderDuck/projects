@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { PROJECT_DATA } from "../data"
+
+export const getStaticPaths = (() => {
+  return PROJECT_DATA.map(it => ({
+    params: {
+      projectId: it.id
+    },
+    props: it
+  }))
+})
+---
+
+<Layout>
+</Layout>

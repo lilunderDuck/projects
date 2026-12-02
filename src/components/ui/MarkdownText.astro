@@ -1,0 +1,56 @@
+---
+interface Props {
+  text: string
+}
+
+const props = Astro.props as Props
+
+const markdownText = Bun.markdown.html(props.text, {
+  // a(props) {
+  //   const urlEndsWithMarkdown = props.href.endsWith(".md")
+  //   const modifiedUrl = urlEndsWithMarkdown ? props.href.replace(".md", ".html") : props.href
+  //   return (
+  //     <a 
+  //       href={modifiedUrl} 
+  //       target={urlEndsWithMarkdown ? "_self" : "_blank"}
+  //     >
+  //       {props.children}
+  //     </a>
+  //   )
+  // },
+  // // code block
+  // pre(props) {
+  //   if (!props.language) return (
+  //     <pre class={codeBlock__root}>{props.children}</pre>
+  //   )
+
+  //   const stringifiedChildren = props.children.join('')
+  //   const HTML_CODE = cursedRecursiveCodeBlockRenderer(highlighter.codeToHast(
+  //     stringifiedChildren,
+  //     { lang: props.language!, theme: "catppuccin-frappe" }
+  //   ))
+
+  //   // const codeLines = cursedCodeBlockParserWithLineNumbers(html2react(HTML_CODE))
+  //   const codeLines = html2react(HTML_CODE)
+    
+  //   return (
+  //     <pre class={codeBlock__root}>
+  //       {codeLines}
+  //     </pre>
+  //   )
+  // }
+})
+---
+
+<Fragment set:html={markdownText} />
+
+<style>
+  .md__codeBlock {
+    background-color: var(--mantle);
+    border-radius: 6px;
+    white-space: break-spaces;
+    overflow-wrap: break-word;
+    margin-bottom: 10px;
+    counter-reset: codeBlock;
+  }
+</style>
