@@ -42,7 +42,12 @@ const props = Astro.props as Props
         </ProjectSection>
       </Show>
       <Show when={props.projectType === ProjectType.GROUP}>
-        <ProjectSection name="This group consist of..." class="page__groupSection">
+        <ProjectSection name="Projects" class="page__groupSection">
+          <div class="page__subProjectStat">
+            <p>
+              Consist of {(props as IProjectGroupStat)?.projects?.length} projects.
+            </p>
+          </div>
           <ul class="page__subProjectList scrollbar scrollbar__vertical">
             <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
               <ProjectItem {...it} __index={index} />
@@ -96,11 +101,21 @@ const props = Astro.props as Props
     }
   }
 
+  .page__subProjectStat {
+    padding-inline: 10px;
+    padding-block: 5px;
+    background-color: var(--sapphire);
+    color: var(--crust);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
   .page__subProjectList {
     padding-left: 0;
     max-height: 20.5rem;
     background-color: var(--mantle);
-    border-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
     
     & * {
       font-size: 1.52rem !important;
