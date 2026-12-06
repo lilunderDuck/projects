@@ -12,14 +12,12 @@ type Props = AnyProjectStat & {
 
 const props = Astro.props as Props
 
-const TAGS = []
+const TAGS = [{
+  name: props.type as string,
+  color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
+}]
 
 if (props.projectType === ProjectType.PROJECT) {
-  TAGS.push({
-    name: props.type as string,
-    color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
-  })
-
   if (props.status) {
     TAGS.push({
       name: props.status,
@@ -42,6 +40,7 @@ if (props.projectType === ProjectType.PROJECT) {
       {props.__index + 1}
     </div>
     <Image 
+      loading="lazy" 
       width={68}
       height={68} 
       class="item__icon" 
