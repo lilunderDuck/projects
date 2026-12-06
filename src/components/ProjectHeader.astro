@@ -15,7 +15,11 @@ const props = Astro.props as Props
       <div class="header__bannerImgDefault" />
     </div>
   }>
-    <img class="header__bannerImg header__headerImgBorder" src={`./assets/${props.banner}`} draggable={false} />
+    <img 
+      class="header__bannerImg header__headerImgBorder" 
+      src={`/assets/${props.banner}`} 
+      draggable={false} 
+    />
   </Show>
   <div class="header__headerShadow" />
   <div class="header__titleWrap global__contentPadding">

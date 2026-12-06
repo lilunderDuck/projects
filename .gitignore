@@ -40,3 +40,4 @@ pnpm-debug.log*
 bun.lock
 
 discovery.json
+src/public/assets

@@ -34,5 +34,13 @@ export function getEverythingFrom<const T extends string>(somePath: T) {
 }
 
 export function ensureDirExist<const T extends string>(path: T) {
-  fs.mkdirSync(path, { recursive: true })
+  try {
+    fs.mkdirSync(path, { recursive: true })
+  } catch {}
+}
+
+export function removeDir<const T extends string>(path: T) {
+  try {
+    fs.unlinkSync(path)
+  } catch {}
 }

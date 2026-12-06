@@ -1,6 +1,7 @@
+import { writeFile } from "../common"
 import { ProjectLoader } from "./discovery"
-import { writeFile } from "./files"
 
-const loader = new ProjectLoader("D:/projects")
+const loader = new ProjectLoader("D:/projects", "./src/public/assets")
 await loader.scanForCandidate()
+
 writeFile("./discovery.json", loader.CANDIDATE)

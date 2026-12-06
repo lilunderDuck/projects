@@ -11,12 +11,14 @@ type Props = AnyProjectStat & {
 
 const props = Astro.props as Props
 
-const TAGS = [{
-  name: props.type as string,
-  color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
-}]
+const TAGS = []
 
 if (props.projectType === ProjectType.PROJECT) {
+  TAGS.push({
+    name: props.type as string,
+    color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
+  })
+
   if (props.status) {
     TAGS.push({
       name: props.status,
@@ -38,7 +40,14 @@ if (props.projectType === ProjectType.PROJECT) {
     <div class="item__indexNumber">
       {props.__index + 1}
     </div>
-    <img loading="lazy" height={68} class="item__icon" draggable={false} src={props.icon} alt="" />
+    <img 
+      loading="lazy" 
+      height={68} 
+      class="item__icon" 
+      draggable={false} 
+      src={`/assets/${props.icon}`} 
+      alt="" 
+    />
   </div>
   <div>
     <h2 class="item__titleWrap">

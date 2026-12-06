@@ -1,15 +1,24 @@
-import fs from "node:fs"
-import { formatPath, isFileOrDirExist, NotLog4j, readFile } from "../common"
+import fs, { copyFileSync } from "node:fs"
+import { ensureDirExist, formatPath, isFileOrDirExist, NotLog4j, readFile, removeDir } from "../common"
 import { ProjectGroupMetadata, ProjectMetadata, ProjectType, type AnyProject, type AnyProjectStat, type IBaseProjectStat, type IProjectGroupStat, type IProjectStat, type ProjectGroupMetadataSchema } from "../common"
 import { getProjectLongDescription, parseOtherMarkdownPage } from "./markdownPages"
 import { getTotalCommits } from "./repoUtils"
+import path from "node:path"
 
 export const LOGGER = new NotLog4j("dpl") // duck's project loader, short-handed
+
+const USE_PARRENT_ICON_INDICATOR = "[USE_PARENT_ICON]"
 
 export class ProjectLoader {
   public readonly CANDIDATE: AnyProjectStat[] = []
   readonly ATTACHED_DATA = new Map<string, AnyProjectStat>()
-  constructor(protected readonly TARGET_PATH: string) {}
+  constructor(
+    protected readonly TARGET_PATH: string,
+    protected readonly ASSETS_OUTPUT_PATH: string
+  ) {
+    removeDir(this.ASSETS_OUTPUT_PATH)
+    ensureDirExist(this.ASSETS_OUTPUT_PATH)
+  }
   
   public async scanForCandidate() {
     // @ts-ignore - we don't talk about why there's a ts-ignore here...
@@ -72,6 +81,11 @@ export class ProjectLoader {
     let assetsPath: string | null = null
     if (isFileOrDirExist(`${dotDuckPath}/assets`)) {
       assetsPath = `${dotDuckPath}/assets`
+
+      this.copyAssetIfNeeds(dotDuckPath, metadataRef, 'icon')
+      console.log(metadataRef.icon)
+      this.copyAssetIfNeeds(dotDuckPath, metadataRef, 'banner')
+      console.log(metadataRef.banner)
     }
 
     const baseData = {
@@ -103,26 +117,21 @@ export class ProjectLoader {
       longDescription: getProjectLongDescription(dotDuckPath),
     } as IProjectStat
 
-    if (data.icon === "[USE_PARENT_ICON]" && this.currentProjectGroup?.icon) {
-      data.icon = `assets/${this.currentProjectGroup.icon}`
+    if (data.icon === USE_PARRENT_ICON_INDICATOR && this.currentProjectGroup?.icon) {
+      data.icon = this.currentProjectGroup.icon
       LOGGER.info("|  Attached icon from parent ->", data.icon)
     } else {
       data.icon = metadataRef.icon
     }
     
-    if (data.banner === "[USE_PARENT_ICON]" && this.currentProjectGroup?.banner) {
-      data.banner = `assets/${this.currentProjectGroup.banner}`
+    if (data.banner === USE_PARRENT_ICON_INDICATOR && this.currentProjectGroup?.banner) {
+      data.banner = this.currentProjectGroup.banner
       LOGGER.info("|  Attached banner from parent ->", data.banner)
     } else {
       data.banner = metadataRef.banner
     }
 
     return data
-  }
-
-  public async render(page: (metadata: AnyProjectStat) => Promise<void>) {
-    LOGGER.info("Begin rendering everything...")
-    await Promise.all(this.CANDIDATE.map(it => page(it)))
   }
 
   protected existDuckFolderIn(baseFolderName: string, projectFolderName: string) {
@@ -151,5 +160,24 @@ export class ProjectLoader {
   protected getDotDuckPath<const T extends string>(folderName: T, baseFolderName = "") {
     const folderPath = baseFolderName === "" ? folderName : `${baseFolderName}/${folderName}`
     return `${this.getProjectPath(folderPath)}/.duck` as const
+  }
+
+  protected copyAssetIfNeeds(
+    dotDuckPath: string,
+    metadataRef: AnyProject & { __folderName: string },
+    type: 'banner' | 'icon'
+  ) {
+    const iconName = metadataRef[type]
+    if (!iconName || iconName === USE_PARRENT_ICON_INDICATOR) {
+      return // don't copy
+    }
+
+    const ext = path.extname(iconName)
+    const noDuplicate = Math.random().toString(36).substring(2, 10)
+    const outputFile = `${noDuplicate}${ext}`
+  
+    copyFileSync(`${dotDuckPath}/assets/${iconName}`, `${this.ASSETS_OUTPUT_PATH}/${outputFile}`)
+    metadataRef[type] = outputFile
+    LOGGER.info("|  Asset file name changed to:", outputFile)
   }
 }
