@@ -43,20 +43,22 @@ export const enum ProjectType {
 export interface IBaseProjectStat {
   assetsPath: string | null
   longDescription: string
-  projectType: ProjectType
+  __projectType: ProjectType
   pages: { path: string, content: string }[]
 }
 
 export interface IProjectStat extends IBaseProjectStat, Omit<ProjectMetadataSchema, "licence"> {
+  __projectType: ProjectType.PROJECT
+  __createdDate: string
+  __lastUpdatedDate: string
   totalCommits: number
-  projectType: ProjectType.PROJECT
   licence: (z.infer<typeof licenceSchema> & {
     url: string
   })[]
 }
 
 export interface IProjectGroupStat extends IBaseProjectStat, ProjectGroupMetadataSchema {
-  projectType: ProjectType.GROUP
+  __projectType: ProjectType.GROUP
   projects: IProjectStat[]
 }
 

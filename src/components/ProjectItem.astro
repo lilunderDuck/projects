@@ -17,7 +17,7 @@ const TAGS = [{
   color: PROJECT_TYPE_COLOR_MAPPING.getOrElseThrow(props.type)
 }]
 
-if (props.projectType === ProjectType.PROJECT) {
+if (props.__projectType === ProjectType.PROJECT) {
   if (props.status) {
     TAGS.push({
       name: props.status,

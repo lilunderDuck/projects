@@ -29,7 +29,7 @@ const props = Astro.props as Props
   <div class="header__titleWrap global__contentPadding">
     <span class="header__title">
       {props.title}
-      <Show when={props.projectType === ProjectType.GROUP}>
+      <Show when={props.__projectType === ProjectType.GROUP}>
         <Tag bgColor="var(--lavender)">group</Tag>
       </Show>
     </span>

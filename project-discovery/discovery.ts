@@ -46,7 +46,7 @@ export class ProjectLoader {
       const attachedData = await this.attachData(metadata, baseFolderName)
 
       candidate.push(attachedData)
-      LOGGER.info("registered:", formatPath(projectFolderName), "project type=", attachedData.projectType)
+      LOGGER.info("registered:", formatPath(projectFolderName), "project type =", attachedData.__projectType)
     }
     
     LOGGER.info("found", candidate.length, "candidate(s)")
@@ -83,14 +83,12 @@ export class ProjectLoader {
       assetsPath = `${dotDuckPath}/assets`
 
       this.copyAssetIfNeeds(dotDuckPath, metadataRef, 'icon')
-      console.log(metadataRef.icon)
       this.copyAssetIfNeeds(dotDuckPath, metadataRef, 'banner')
-      console.log(metadataRef.banner)
     }
 
     const baseData = {
       assetsPath,
-      projectType: metadataRef.type === "group" ? ProjectType.GROUP : ProjectType.PROJECT,
+      __projectType: metadataRef.type === "group" ? ProjectType.GROUP : ProjectType.PROJECT,
       longDescription: getProjectLongDescription(dotDuckPath)
     } as IBaseProjectStat
 
