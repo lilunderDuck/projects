@@ -4,6 +4,7 @@ import MarkdownText from "./ui/MarkdownText.astro"
 import Tag from "./ui/Tag.astro"
 // ...
 import { PROJECT_STATUS_REGISTRY, PROJECT_TYPE_COLOR_MAPPING, ProjectType, type AnyProjectStat } from "../../common"
+import { Image } from "astro:assets"
 
 type Props = AnyProjectStat & {
   __index: number
@@ -40,8 +41,8 @@ if (props.projectType === ProjectType.PROJECT) {
     <div class="item__indexNumber">
       {props.__index + 1}
     </div>
-    <img 
-      loading="lazy" 
+    <Image 
+      width={68}
       height={68} 
       class="item__icon" 
       draggable={false} 
