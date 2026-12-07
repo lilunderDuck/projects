@@ -18,9 +18,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout your repository using git
+      - name: Checkout the repo after I pushed into main branch
         uses: actions/checkout@v7
-      - name: Install, build, and upload your site
+      - name: Scoop the discovered projects data
+        run: |
+          echo please work
+          cat ./discovery.json
+      - name: Uncontrolled engine explosion 
         uses: withastro/action@v6
   deploy:
     needs: build
