@@ -1,7 +1,7 @@
-import { formatPath, getEverythingFrom, readFile } from "../common";
+import { formatPath, getEverythingFrom, readFile, type MarkdownPage } from "../common";
 import { LOGGER } from "./discovery";
 
-export function parseOtherMarkdownPage(dotDuckFolderPath: string) {
+export function parseOtherMarkdownPage(dotDuckFolderPath: string): MarkdownPage[] {
   return getEverythingFrom(dotDuckFolderPath)
     // main page, must exclude that out
     .filter(thisThing => !thisThing.includes("description.md"))

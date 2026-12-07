@@ -40,11 +40,12 @@ export const enum ProjectType {
   GROUP
 }
 
+export type MarkdownPage = { path: string, content: string }
+
 export interface IBaseProjectStat {
-  assetsPath: string | null
-  longDescription: string
   __projectType: ProjectType
-  pages: { path: string, content: string }[]
+  longDescription: string
+  pages: MarkdownPage[]
 }
 
 export interface IProjectStat extends IBaseProjectStat, Omit<ProjectMetadataSchema, "licence"> {
@@ -52,7 +53,7 @@ export interface IProjectStat extends IBaseProjectStat, Omit<ProjectMetadataSche
   __createdDate: string
   __lastUpdatedDate: string
   totalCommits: number
-  licence: (z.infer<typeof licenceSchema> & {
+  licence?: (z.infer<typeof licenceSchema> & {
     url: string
   })[]
 }

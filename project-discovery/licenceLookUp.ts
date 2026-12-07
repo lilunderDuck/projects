@@ -1,4 +1,4 @@
-import { type IProjectStat, type ProjectMetadataSchema, LICENSE_REGISTRY } from "../src/api";
+import { type IProjectStat, type ProjectMetadataSchema, LICENSE_REGISTRY } from "../common";
 
 export function appendLicenceUrl(dataRef: IProjectStat, metadata: ProjectMetadataSchema) {
   dataRef.licence = metadata.licence ? metadata.licence.map(it => ({
