@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro"
+// ...
+import { PROJECT_DATA } from "../../data"
+import { type AnyProjectStat } from "../../../common"
+import ProjectPage from "../../layouts/ProjectPage.astro"
+import BackToHomeButton from "../../components/BackToHomeButton.astro"
+
+export const getStaticPaths = (() => {
+  return PROJECT_DATA.map(it => ({
+    params: {
+      projectId: it.id
+    },
+    props: it
+  }))
+})
+
+type Props = AnyProjectStat
+
+const props = Astro.props as Props
+---
+
+<Layout bodyClass="page__noScrollbar">
+  <BackToHomeButton />
+  <ProjectPage {...props} />
+</Layout>
+
+<style is:global>
+  /* Don't apply the style below if there's a <ul> <ol> come right after a <p> */
+  .page__longDesc > p:has(+ ul) {
+    margin-bottom: 0 !important;
+  }
+
+  .page__longDesc > p:not(:last-child),
+  /* All unordered, ordered list */
+  .page__longDesc > ul,
+  .page__longDesc > ol {
+    margin-bottom: 20px;
+  }
+
+  .page__noScrollbar::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<style>
+  body {
+    user-select: none;
+    overflow-y: auto;
+    & pre {
+      font-size: 1.3rem;
+    }
+
+    & p, & ul, & table {
+      font-size: 1.5rem;
+    }
+
+    & h2 {
+      font-size: 2.3rem;
+    }
+
+    & h1 {
+      font-size: 2.375rem;
+    }
+  }
+
+  .page__main {
+    padding-bottom: 15rem;
+  }
+
+  .page__section {
+    margin-bottom: 20px;
+    & > p:not(:last-child) {
+      margin-bottom: 20px;
+    }
+  }
+
+  .page__subProjectStat {
+    padding-inline: 10px;
+    padding-block: 5px;
+    background-color: var(--sapphire);
+    color: var(--crust);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  .page__subProjectList {
+    padding-left: 0;
+    max-height: 20.5rem;
+    background-color: var(--mantle);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    
+    & * {
+      font-size: 1.52rem !important;
+    }
+  }
+</style>

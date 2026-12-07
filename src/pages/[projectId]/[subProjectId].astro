@@ -1,0 +1,37 @@
+---
+import { ProjectType, type IProjectStat } from '../../../common'
+import BackToHomeButton from '../../components/BackToHomeButton.astro'
+import { PROJECT_DATA } from '../../data'
+import Layout from '../../layouts/Layout.astro'
+import ProjectPage from '../../layouts/ProjectPage.astro'
+
+export const getStaticPaths = (() => {
+  const allGroupedProject = PROJECT_DATA.filter(project => project.__projectType === ProjectType.GROUP)
+
+  const generatedPaths = []
+  for (const group of allGroupedProject) {
+    for (const subProject of group.projects) {
+      generatedPaths.push({
+        params: {
+          subProjectId: subProject.id,
+          projectId: group.id
+        },
+        props: subProject
+      })
+    }
+  }
+
+  return generatedPaths
+})
+
+
+type Props = IProjectStat
+
+const props = Astro.props as Props
+const params = Astro.params
+---
+
+<Layout bodyClass="page__noScrollbar">
+  <BackToHomeButton href={`/${params.projectId}`} label='Back to group project' />
+  <ProjectPage {...props} />
+</Layout>

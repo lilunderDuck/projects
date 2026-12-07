@@ -1,5 +1,4 @@
 ---
-import Layout from "../layouts/Layout.astro"
 import Show from "../components/ui/Show.astro"
 import For from "../components/ui/For.astro"
 import MarkdownText from "../components/ui/MarkdownText.astro"
@@ -8,56 +7,42 @@ import ProjectSection from "../components/ProjectSection.astro"
 import ProjectStatTable from "../components/ProjectStatTable.astro"
 import ProjectItem from "../components/ProjectItem.astro"
 // ...
-import { PROJECT_DATA } from "../data"
-import { ProjectType, type AnyProjectStat, type IProjectGroupStat, type IProjectStat } from "../../common"
-import BackToHomeButton from "../components/BackToHomeButton.astro"
-
-export const getStaticPaths = (() => {
-  return PROJECT_DATA.map(it => ({
-    params: {
-      projectId: it.id
-    },
-    props: it
-  }))
-})
+import { ProjectType, type AnyProjectStat, type IProjectGroupStat, type IProjectStat } from '../../common'
 
 type Props = AnyProjectStat
 
 const props = Astro.props as Props
 ---
 
-<Layout bodyClass="page__noScrollbar">
-  <BackToHomeButton />
-  <main class="page__main">
-    <ProjectHeader {...props} />
-    <div class="global__contentPadding">
-      <Show when={props.description.length != 0}>
-        <ProjectSection name="Basically" class="page__longDesc">
-          <MarkdownText text={props.longDescription} />
-        </ProjectSection>
-      </Show>
-      <Show when={props.__projectType === ProjectType.PROJECT}>
-        <ProjectSection name="Project stats" class="page__section">
-          <ProjectStatTable {...props as IProjectStat} />
-        </ProjectSection>
-      </Show>
-      <Show when={props.__projectType === ProjectType.GROUP}>
-        <ProjectSection name="Projects" class="page__groupSection">
-          <div class="page__subProjectStat">
-            <p>
-              Consist of {(props as IProjectGroupStat)?.projects?.length} projects.
-            </p>
-          </div>
-          <ul class="page__subProjectList scrollbar scrollbar__vertical">
-            <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
-              <ProjectItem {...it} __index={index} />
-            )} />
-          </ul>
-        </ProjectSection>
-      </Show>
-    </div>
-  </main>
-</Layout>
+<main class="page__main">
+  <ProjectHeader {...props} />
+  <div class="global__contentPadding">
+    <Show when={props.description.length != 0}>
+      <ProjectSection name="Basically" class="page__longDesc">
+        <MarkdownText text={props.longDescription} />
+      </ProjectSection>
+    </Show>
+    <Show when={props.__projectType === ProjectType.PROJECT}>
+      <ProjectSection name="Project stats" class="page__section">
+        <ProjectStatTable {...props as IProjectStat} />
+      </ProjectSection>
+    </Show>
+    <Show when={props.__projectType === ProjectType.GROUP}>
+      <ProjectSection name="Projects" class="page__groupSection">
+        <div class="page__subProjectStat">
+          <p>
+            Consist of {(props as IProjectGroupStat)?.projects?.length} projects.
+          </p>
+        </div>
+        <ul class="page__subProjectList scrollbar scrollbar__vertical">
+          <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
+            <ProjectItem {...it} __index={index} __href={`./${props.id}/${it.id}`} />
+          )} />
+        </ul>
+      </ProjectSection>
+    </Show>
+  </div>
+</main>
 
 <style is:global>
   /* Don't apply the style below if there's a <ul> <ol> come right after a <p> */

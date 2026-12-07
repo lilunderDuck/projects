@@ -1,3 +1,3 @@
-import { readFile, type AnyProject } from "../common"
+import { readFile, type AnyProject, type AnyProjectStat } from "../common"
 
-export const PROJECT_DATA = readFile("./discovery.json").asJSON<AnyProject[]>()
+export const PROJECT_DATA = readFile("./discovery.json").asJSON<AnyProjectStat[]>()

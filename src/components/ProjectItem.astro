@@ -8,6 +8,8 @@ import { Image } from "astro:assets"
 
 type Props = AnyProjectStat & {
   __index: number
+  /**The link to that project page, default is `./[project id]` */
+  __href?: string
 }
 
 const props = Astro.props as Props
@@ -51,7 +53,7 @@ if (props.__projectType === ProjectType.PROJECT) {
   </div>
   <div>
     <h2 class="item__titleWrap">
-      <a href={"./" + props.id}>
+      <a href={props.__href ?? "./" + props.id}>
         {props.title}
       </a>
     </h2>
