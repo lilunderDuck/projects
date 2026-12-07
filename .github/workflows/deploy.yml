@@ -32,7 +32,7 @@ jobs:
         uses: withastro/action@v6
         with:
           package-manager: bun
-          build-cmd: bunx --bun run build
+          build-cmd: bun run build
   deploy:
     needs: build
     runs-on: ubuntu-latest
