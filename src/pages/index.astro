@@ -9,7 +9,9 @@ import SpinningCube from '../components/SpinningCube.astro'
 import { PROJECT_DATA } from '../data'
 ---
 
-<Layout bodyClass="scrollbar scrollbar__vertical">
+<Layout bodyClass="scrollbar scrollbar__vertical" preloadImages={
+	PROJECT_DATA.slice(0, 4).map(it => it.icon) // preload first 5 project only
+}>
 	<HomeHeader />
 	<main class="page__mainContent global__contentPadding">
 		<ul class="page__projectList">

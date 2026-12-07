@@ -20,7 +20,7 @@ type Props = AnyProjectStat
 const props = Astro.props as Props
 ---
 
-<Layout bodyClass="page__noScrollbar">
+<Layout bodyClass="page__noScrollbar" preloadImages={[props.banner]}>
   <BackToHomeButton />
   <ProjectPage {...props} />
 </Layout>
