@@ -29,4 +29,7 @@ export const BUN_MARKDOWN_OPTIONS = {
 
     return `<pre class="md_codeBlock" data-lang="${meta?.language}">${children}</pre>`
   },
+  image(children, meta) {
+    return `<img class="md_img" loading="lazy" src="${meta.src}" alt="${meta.title}"></img>`
+  },
 } satisfies Bun.markdown.RenderCallbacks
