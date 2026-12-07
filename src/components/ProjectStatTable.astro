@@ -26,6 +26,18 @@ console.log(props)
       </td>
     </tr>
     <tr>
+      <th scope="row" class="table__category">Created at</th>
+      <td>
+        {props.__createdDate}
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="table__category">Last updated</th>
+      <td>
+        {props.__lastUpdatedDate}
+      </td>
+    </tr>
+    <tr>
       <th scope="row" class="table__category">Project status</th>
       <td>
         <Tag bgColor={PROJECT_STATUS_REGISTRY.getOrElseThrow(props.status).color}>{props.status}</Tag>
