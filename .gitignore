@@ -38,5 +38,4 @@ pnpm-debug.log*
 # Finder (MacOS) folder config
 .DS_Store
 
-discovery.json
 src/public/assets
