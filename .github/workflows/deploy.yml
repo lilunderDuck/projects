@@ -18,20 +18,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
       - name: Checkout the repo after I pushed into main branch
         uses: actions/checkout@v7
       - name: Scoop the discovered projects data
         run: |
           echo please work
           cat ./discovery.json
+      - name: Make sure we're using Bun and NOT other package manager.
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - name: Uncontrolled engine explosion 
         uses: withastro/action@v6
         with:
           package-manager: bun
-          build-cmd: bun run build
+          build-cmd: bunx --bun run build
   deploy:
     needs: build
     runs-on: ubuntu-latest
