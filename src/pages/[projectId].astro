@@ -1,10 +1,10 @@
 ---
-import Layout from "../../layouts/Layout.astro"
+import Layout from "../layouts/Layout.astro"
 // ...
-import { PROJECT_DATA } from "../../data"
-import { type AnyProjectStat } from "../../../common"
-import ProjectPage from "../../layouts/ProjectPage.astro"
-import BackToHomeButton from "../../components/BackToHomeButton.astro"
+import { PROJECT_DATA } from "../data"
+import { type AnyProjectStat } from "../../common"
+import ProjectPage from "../layouts/ProjectPage.astro"
+import BackToHomeButton from "../components/BackToHomeButton.astro"
 
 export const getStaticPaths = (() => {
   return PROJECT_DATA.map(it => ({

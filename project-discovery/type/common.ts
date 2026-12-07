@@ -48,10 +48,6 @@ export function processAssets<T extends AnyProject>(dotDuckPath: string, metadat
     metadata.banner = newBannerFilename
   }
 
-  if (dotDuckPath.includes('mihoshiho-decomp')) {
-    console.log("break")
-  }
-
   for (const filename of readdirSync(DOT_DUCK_ASSETS_PATH, { recursive: true, encoding: "utf-8" })) {
     if (processedAssets.has(filename)) continue
 
@@ -64,7 +60,6 @@ export function processAssets<T extends AnyProject>(dotDuckPath: string, metadat
   for (const markdownPage of otherMarkdownPages) {
     for (const [oldFilename, newFilename] of processedAssets) {
       markdownPage.content = markdownPage.content.replaceAll(oldFilename, newFilename)
-      console.log(oldFilename, "->", newFilename)
     }
   }
 
