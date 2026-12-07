@@ -13,7 +13,7 @@ update_assets:
   cp -r ./src/assets ./docs
 
 build:
-  bun run build
+  NODE_ENV=production bun run build
 
 why: update_assets
   echo hi
