@@ -60,7 +60,15 @@ const props = Astro.props as Props
 </Layout>
 
 <style is:global>
-  .page__longDesc > p:not(:last-child) {
+  /* Don't apply the style below if there's a <ul> <ol> come right after a <p> */
+  .page__longDesc > p:has(+ ul) {
+    margin-bottom: 0 !important;
+  }
+
+  .page__longDesc > p:not(:last-child),
+  /* All unordered, ordered list */
+  .page__longDesc > ul,
+  .page__longDesc > ol {
     margin-bottom: 20px;
   }
 
