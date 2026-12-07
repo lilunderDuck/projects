@@ -7,7 +7,7 @@ const props = Astro.props as Props
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background-color: #11111b;">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -20,36 +20,3 @@ const props = Astro.props as Props
 		<slot />
 	</body>
 </html>
-
-<style is:global>
-	.scrollbar {
-		will-change: transform;
-		&::-webkit-scrollbar {
-			width: 13px;
-			height: 13px;
-		}
-
-		&::-webkit-scrollbar-track {
-			background: var(--base);
-			border-radius: 6px;
-		}
-
-		&::-webkit-scrollbar-thumb {
-			background: var(--surface0);
-			border-radius: 6px;
-			border: 3px solid var(--base);
-		}
-	}
-
-	.scrollbar__vertical {
-		overflow-y: auto;
-	}
-
-	.global__contentPadding { 
-		padding-inline: 4rem; 
-	}
-
-  @media screen and (max-width: 820px) {
-    .global__contentPadding { padding-inline: 1rem; }
-  }
-</style>
