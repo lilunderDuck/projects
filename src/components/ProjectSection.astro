@@ -10,7 +10,9 @@ const props = Astro.props as Props
 ---
 
 <section class={`section__root ${props.class ?? ""}`.trim()}>
-  <Show when={props.name}>
+  <Show when={props.name} fallback={
+    <div class="section__headerDivider" />
+  }>
     <div class="section__headerWrap">
       <span class="section__header">
         {props.name}

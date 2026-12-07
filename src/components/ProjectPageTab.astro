@@ -1,0 +1,135 @@
+---
+import type { MarkdownPage } from '../../common'
+import { BUN_MARKDOWN_OPTIONS } from '../markdownRenderer'
+import ProjectSection from './ProjectSection.astro'
+import For from './ui/For.astro'
+
+type Props = {
+  markdownPages: MarkdownPage[]
+}
+
+const props = Astro.props as Props
+
+const markdownPages = props.markdownPages.map((it, index) => {
+  let pageLinkIndex = 0
+  const processedContent = Bun.markdown.render(it.content.replaceAll(/\.\/(.*?)\.md/gm, () => {
+    pageLinkIndex += 1
+    return `tab:${pageLinkIndex}`
+  }), {
+    ...BUN_MARKDOWN_OPTIONS,
+    link(children, meta) {
+      if (meta.href.includes("tab:")) {
+        const tabIndex = meta.href.replace("tab:", "")
+        return `<a data-focus-tab="${tabIndex}">${children}</a>`
+      }
+
+      return BUN_MARKDOWN_OPTIONS.link!(children, meta) // default
+    },
+  })
+
+  return {
+    name: it.name,
+    content: processedContent,
+    id: index
+  }
+})
+
+const projectDescription = markdownPages.find(it => it.name === "Basically")?.content
+
+const DATA_ID = crypto.randomUUID().replaceAll('-', '').substring(0, 10)
+---
+
+<div class="tab__list">
+  <For each={markdownPages} children={it => (
+    <button class="tab__name" data-focused="false" id={`${it.id}`}>
+      {it.name.replace(".md", "")}
+    </button>
+  )} />
+</div>
+<ProjectSection />
+<div id="tab__content" class="scrollbar scrollbar__vertical" />
+
+<For each={markdownPages} children={(it) => (
+  <script is:inline class={DATA_ID} id={`${it.id}`} type="text/html" set:html={it.content} />
+)} />
+
+<script is:inline define:vars={{ projectDescription, DATA_ID }}>
+  let lastElement
+  const allTabButtons = document.querySelectorAll('.tab__list > .tab__name')
+  const tabData = document.getElementsByClassName(DATA_ID)
+  for (const tabButton of allTabButtons) {
+    tabButton.addEventListener('click', () => {
+      focus(tabButton)
+    })
+  }
+
+  const tabContent = document.getElementById("tab__content")
+  function focus(element) {
+    if (lastElement?.id === element.id) {
+      return // don't update
+    }
+
+    if (lastElement) {
+      lastElement.setAttribute("data-focused", false)
+    }
+    
+    element.setAttribute("data-focused", true)
+    lastElement = element
+    const index = element.id
+    tabContent.innerHTML = tabData[index].innerHTML
+    console.log("focus", element)
+  }
+
+  tabContent.addEventListener('click', (clickEvent) => {
+    const focusTabIndex = clickEvent.target.getAttribute("data-focus-tab")
+    if (focusTabIndex !== null) {
+      clickEvent.preventDefault()
+      focus(allTabButtons[focusTabIndex])
+    }
+  })
+
+  focus(allTabButtons[0])
+</script>
+
+<style>
+  .tab__list {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .tab__name {
+    padding-inline: 10px;
+    padding-block: 5px;
+    border-radius: 6px;
+    font-size: 1.5rem;
+  }
+
+  .tab__name[data-focused=true] {
+    background-color: var(--yellow);
+    color: var(--crust);
+  }
+
+  .tab__name[data-focused=false] {
+    background-color: var(--base);
+  }
+
+  .tab__name:focus {
+    outline: 4px solid var(--peach) !important;
+  }
+
+  .tab__name:hover {
+    outline: 4px solid var(--surface2);
+  }
+
+  #tab__content {
+    background-color: var(--mantle);
+    padding-inline: 10px;
+    padding-block: 5px;
+    border-radius: 6px;
+    max-height: 37rem;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+</style>

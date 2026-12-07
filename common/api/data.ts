@@ -40,11 +40,10 @@ export const enum ProjectType {
   GROUP
 }
 
-export type MarkdownPage = { path: string, content: string }
+export type MarkdownPage = { name: string, content: string }
 
 export interface IBaseProjectStat {
   __projectType: ProjectType
-  longDescription: string
   pages: MarkdownPage[]
 }
 

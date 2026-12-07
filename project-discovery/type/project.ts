@@ -1,5 +1,4 @@
 import { formatPath, LICENSE_REGISTRY, NotLog4j, ProjectType, type IProjectStat, type MarkdownPage, type ProjectGroupMetadataSchema, type ProjectMetadataSchema } from "../../common"
-import { getProjectLongDescription } from "../markdownPages"
 import { getRepoStats } from "../repoUtils"
 import type { ParsedAssetsResult } from "./common"
 
@@ -37,7 +36,7 @@ export class Project {
       __lastUpdatedDate: repoStats.lastUpdatedDate,
       pages: assetsResult.mdPages,
       totalCommits: repoStats.totalCommits,
-      longDescription: assetsResult.longDescription,
+      // longDescription: assetsResult.longDescription,
       licence: this.METADATA.licence?.map(it => ({
         ...it,
         // @ts-ignore

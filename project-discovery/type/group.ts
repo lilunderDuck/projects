@@ -1,5 +1,4 @@
 import { formatPath, NotLog4j, ProjectType, type IProjectGroupStat, type IProjectStat, type MarkdownPage, type ProjectGroupMetadataSchema } from "../../common"
-import { getProjectLongDescription } from "../markdownPages"
 import type { ParsedAssetsResult } from "./common"
 
 export type GroupedProjectDiscoveryFn = (thisGroupStat: IProjectGroupStat) => Promise<IProjectStat[]>
@@ -30,7 +29,7 @@ export class GroupedProject {
     const data: IProjectGroupStat = {
       ...this.METADATA,
       __projectType: ProjectType.GROUP,
-      longDescription: assetsResult.longDescription,
+      // longDescription: assetsResult.longDescription,
       pages: assetsResult.mdPages,
       projects: []
     }

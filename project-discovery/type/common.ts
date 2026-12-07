@@ -24,16 +24,14 @@ export function parseMetadata<T extends ZodObject>(ofSchema: T, someMetadata: an
 
 export type ParsedAssetsResult = {
   mdPages: MarkdownPage[]
-  longDescription: string
 }
 
 export function processAssets<T extends AnyProject>(dotDuckPath: string, metadata: T): ParsedAssetsResult {
   const otherMarkdownPages = parseOtherMarkdownPage(dotDuckPath)
-  let longDescription = getProjectLongDescription(dotDuckPath)
 
   const DOT_DUCK_ASSETS_PATH = `${dotDuckPath}/assets`
   if (!isFileOrDirExist(DOT_DUCK_ASSETS_PATH)) {
-    return { mdPages: otherMarkdownPages, longDescription }
+    return { mdPages: otherMarkdownPages }
   }
 
   const processedAssets = new Map<string, string>()
@@ -63,13 +61,7 @@ export function processAssets<T extends AnyProject>(dotDuckPath: string, metadat
     }
   }
 
-  if (longDescription !== "") {
-    for (const [oldFilename, newFilename] of processedAssets) {
-      longDescription = longDescription.replaceAll(oldFilename, newFilename)
-    }
-  }
-
-  return { mdPages: otherMarkdownPages, longDescription }
+  return { mdPages: otherMarkdownPages }
 }
 
 const USE_PARRENT_ICON_INDICATOR = "[USE_PARENT_ICON]"

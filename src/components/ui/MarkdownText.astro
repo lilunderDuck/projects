@@ -1,56 +1,70 @@
 ---
+import { BUN_MARKDOWN_OPTIONS } from '../../markdownRenderer';
+
 interface Props {
-  text: string
+  text?: string
+  noParagraphMargin?: boolean
 }
 
 const props = Astro.props as Props
 
-const markdownText = Bun.markdown.html(props.text, {
-  // a(props) {
-  //   const urlEndsWithMarkdown = props.href.endsWith(".md")
-  //   const modifiedUrl = urlEndsWithMarkdown ? props.href.replace(".md", ".html") : props.href
-  //   return (
-  //     <a 
-  //       href={modifiedUrl} 
-  //       target={urlEndsWithMarkdown ? "_self" : "_blank"}
-  //     >
-  //       {props.children}
-  //     </a>
-  //   )
-  // },
-  // // code block
-  // pre(props) {
-  //   if (!props.language) return (
-  //     <pre class={codeBlock__root}>{props.children}</pre>
-  //   )
-
-  //   const stringifiedChildren = props.children.join('')
-  //   const HTML_CODE = cursedRecursiveCodeBlockRenderer(highlighter.codeToHast(
-  //     stringifiedChildren,
-  //     { lang: props.language!, theme: "catppuccin-frappe" }
-  //   ))
-
-  //   // const codeLines = cursedCodeBlockParserWithLineNumbers(html2react(HTML_CODE))
-  //   const codeLines = html2react(HTML_CODE)
-    
-  //   return (
-  //     <pre class={codeBlock__root}>
-  //       {codeLines}
-  //     </pre>
-  //   )
-  // }
-})
+const markdownText = Bun.markdown.render(props.text ?? '', BUN_MARKDOWN_OPTIONS)
 ---
 
 <Fragment set:html={markdownText} />
 
-<style>
-  .md__codeBlock {
-    background-color: var(--mantle);
+<style is:global>
+  /* apply the style below if there's a <ul> <ol> come right after a <p> */
+  .md_p:has(+ .md_list) {
+    margin-bottom: 0 !important;
+  }
+
+  /* apply the style below if there's a <pre> come right after a <ul>/<ol> */
+  .md_list:has(+ .md_codeBlock) {
+    margin-bottom: 10px !important;
+  }
+
+  .md_p:not(:last-child), .md_list {
+    margin-bottom: 20px;
+  }
+
+  .md_codeBlock {
+    background-color: var(--base);
     border-radius: 6px;
     white-space: break-spaces;
     overflow-wrap: break-word;
     margin-bottom: 10px;
     counter-reset: codeBlock;
+    padding-inline: 10px;
+  }
+
+  .md_codeLine {
+    position: relative;
+    padding-left: 4.5rem;
+    display: inline-block;
+    &::before {
+      counter-increment: codeBlock;
+      content: counter(codeBlock);
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-block;
+      width: 3.5rem;
+      height: 100%;
+      padding-inline: 15px;
+      text-align: right;
+      background-color: var(--base);
+      color: var(--overlay1);
+    }
+
+    &:first-child,
+    &:first-child::before {
+      padding-top: 10px;
+    }
+
+    &:last-child,
+    &:last-child::before {
+      padding-bottom: 10px;
+    }
   }
 </style>

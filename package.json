@@ -25,6 +25,7 @@
     "@types/react": "^19.3.0",
     "@types/stylis": "^4.2.7",
     "astro": "^7.4.14",
+    "hast": "^0.0.2",
     "html-react-parser": "^6.1.9",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",

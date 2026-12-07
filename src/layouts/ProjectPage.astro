@@ -6,24 +6,30 @@ import ProjectHeader from "../components/ProjectHeader.astro"
 import ProjectSection from "../components/ProjectSection.astro"
 import ProjectStatTable from "../components/ProjectStatTable.astro"
 import ProjectItem from "../components/ProjectItem.astro"
+import ProjectPageTab from "../components/ProjectPageTab.astro"
 // ...
 import { ProjectType, type AnyProjectStat, type IProjectGroupStat, type IProjectStat } from '../../common'
 
 type Props = AnyProjectStat
 
 const props = Astro.props as Props
+
+const projectDescription = () => props.pages.find(it => it.name === "Basically")
+const projectHasOnlyLongDescription = () => props.pages.length === 1 && projectDescription() !== undefined
 ---
 
 <main class="page__main">
   <ProjectHeader {...props} />
   <div class="global__contentPadding">
-    <Show when={props.longDescription.length != 0}>
-      <ProjectSection name="Basically" class="page__longDesc">
-        <MarkdownText text={props.longDescription.replaceAll(/\.\/(.*?)\.md/gm, (foundMatch, fileName) => {
-          return `./${props.id}/${fileName}`
-        })} />
-      </ProjectSection>
+    <Show when={projectHasOnlyLongDescription()}>
+      <ProjectSection />
+      <MarkdownText text={projectDescription()?.content} />
     </Show>
+
+    <Show when={props.pages.length >= 2}>
+      <ProjectPageTab markdownPages={props.pages} />
+    </Show>
+
     <Show when={props.__projectType === ProjectType.PROJECT}>
       <ProjectSection name="Project stats" class="page__section">
         <ProjectStatTable {...props as IProjectStat} />
@@ -47,24 +53,10 @@ const props = Astro.props as Props
 </main>
 
 <style is:global>
-  /* Don't apply the style below if there's a <ul> <ol> come right after a <p> */
-  .page__longDesc > p:has(+ ul) {
-    margin-bottom: 0 !important;
-  }
-
-  .page__longDesc > p:not(:last-child),
-  /* All unordered, ordered list */
-  .page__longDesc > ul,
-  .page__longDesc > ol {
-    margin-bottom: 20px;
-  }
-
   .page__noScrollbar::-webkit-scrollbar {
     display: none;
   }
-</style>
 
-<style>
   body {
     user-select: none;
     overflow-y: auto;
@@ -76,6 +68,10 @@ const props = Astro.props as Props
       font-size: 1.5rem;
     }
 
+    & p:not(:last-child) {
+      margin-bottom: 20px;
+    }
+
     & h2 {
       font-size: 2.3rem;
     }
@@ -84,16 +80,15 @@ const props = Astro.props as Props
       font-size: 2.375rem;
     }
   }
+</style>
 
+<style>
   .page__main {
     padding-bottom: 15rem;
   }
 
   .page__section {
     margin-bottom: 20px;
-    & > p:not(:last-child) {
-      margin-bottom: 20px;
-    }
   }
 
   .page__subProjectStat {
