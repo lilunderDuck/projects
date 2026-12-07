@@ -17,7 +17,7 @@ const props = Astro.props as Props
 <main class="page__main">
   <ProjectHeader {...props} />
   <div class="global__contentPadding">
-    <Show when={props.description.length != 0}>
+    <Show when={props.longDescription.length != 0}>
       <ProjectSection name="Basically" class="page__longDesc">
         <MarkdownText text={props.longDescription} />
       </ProjectSection>
