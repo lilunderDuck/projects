@@ -1,6 +1,7 @@
 import { formatPath, LICENSE_REGISTRY, NotLog4j, ProjectType, type IProjectStat, type MarkdownPage, type ProjectGroupMetadataSchema, type ProjectMetadataSchema } from "../../common"
 import { getProjectLongDescription } from "../markdownPages"
 import { getRepoStats } from "../repoUtils"
+import type { ParsedAssetsResult } from "./common"
 
 const USE_PARRENT_ICON_INDICATOR = "[USE_PARENT_ICON]"
 
@@ -22,7 +23,7 @@ export class Project {
   }
 
   public async attachData(
-    otherMarkdownPages: MarkdownPage[],
+    assetsResult: ParsedAssetsResult,
     currentGroup?: ProjectGroupMetadataSchema
   ) {
     LOGGER.info("attached data into", formatPath(this.PROJECT_PATH))
@@ -34,9 +35,9 @@ export class Project {
       __projectType: ProjectType.PROJECT,
       __createdDate: repoStats.createdDate,
       __lastUpdatedDate: repoStats.lastUpdatedDate,
-      pages: otherMarkdownPages,
+      pages: assetsResult.mdPages,
       totalCommits: repoStats.totalCommits,
-      longDescription: getProjectLongDescription(this.DOT_DUCK_PATH),
+      longDescription: assetsResult.longDescription,
       licence: this.METADATA.licence?.map(it => ({
         ...it,
         // @ts-ignore

@@ -1,5 +1,6 @@
 import { formatPath, NotLog4j, ProjectType, type IProjectGroupStat, type IProjectStat, type MarkdownPage, type ProjectGroupMetadataSchema } from "../../common"
 import { getProjectLongDescription } from "../markdownPages"
+import type { ParsedAssetsResult } from "./common"
 
 export type GroupedProjectDiscoveryFn = (thisGroupStat: IProjectGroupStat) => Promise<IProjectStat[]>
 
@@ -21,7 +22,7 @@ export class GroupedProject {
   }
 
   public async attachData(
-    otherMarkdownPages: MarkdownPage[], 
+    assetsResult: ParsedAssetsResult, 
     discovery: GroupedProjectDiscoveryFn
   ) {
     LOGGER.info("attached data into", formatPath(this.PROJECT_PATH))
@@ -29,8 +30,8 @@ export class GroupedProject {
     const data: IProjectGroupStat = {
       ...this.METADATA,
       __projectType: ProjectType.GROUP,
-      longDescription: getProjectLongDescription(this.DOT_DUCK_PATH),
-      pages: otherMarkdownPages,
+      longDescription: assetsResult.longDescription,
+      pages: assetsResult.mdPages,
       projects: []
     }
 

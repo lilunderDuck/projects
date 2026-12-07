@@ -1,7 +1,10 @@
 CURRENT_TIME := datetime("%Y-%m-%d %H:%M:%S")
 
-discover:
+discover: clean_assets
   bun ./project-discovery/main.ts
+  
+clean_assets:
+  if [ -d "./src/public/assets" ]; then rm -r "./src/public/assets"; fi
 
 update_assets:
   mkdir -p ./docs
