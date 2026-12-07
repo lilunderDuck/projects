@@ -1,0 +1,8 @@
+{
+  "node_modules/@astrojs/solid-js/dist/client.js": {
+    "file": "_astro/client.Dka2hW-C.js",
+    "name": "client",
+    "src": "node_modules/@astrojs/solid-js/dist/client.js",
+    "isEntry": true
+  }
+}

@@ -13,7 +13,7 @@ update_assets:
   cp -r ./src/assets ./docs
 
 build:
-  bun src/main.tsx
+  bun run build
 
 why: update_assets
   echo hi
