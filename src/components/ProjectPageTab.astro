@@ -18,6 +18,10 @@ const markdownPages = props.markdownPages.map((it, index) => {
   }), {
     ...BUN_MARKDOWN_OPTIONS,
     link(children, meta) {
+      if (meta.href.includes("./assets/")) {
+        meta.href = meta.href.replace("./assets/", `${import.meta.env.BASE_URL}`)
+      }
+
       if (meta.href.includes("tab:")) {
         const tabIndex = meta.href.replace("tab:", "")
         return `<a data-focus-tab="${tabIndex}">${children}</a>`
