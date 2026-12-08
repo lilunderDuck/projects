@@ -31,7 +31,7 @@ export const BUN_MARKDOWN_OPTIONS = {
   },
   image(children, meta) {
     if (meta.src.includes("./assets/")) {
-      meta.src = meta.src.replace("./assets/", `${import.meta.env.BASE_URL}`)
+      meta.src = meta.src.replace("./assets/", `${import.meta.env.BASE_URL}assets/`)
     }
     return `<img class="md_img" loading="lazy" src="${meta.src}" alt="${meta.title}"></img>`
   },
