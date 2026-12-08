@@ -44,7 +44,7 @@ const projectHasOnlyLongDescription = () => props.pages.length === 1 && projectD
         </div>
         <ul class="page__subProjectList scrollbar scrollbar__vertical">
           <For each={(props as IProjectGroupStat).projects} children={(it, index) => (
-            <ProjectItem {...it} __index={index} __href={`./${props.id}/${it.id}`} />
+            <ProjectItem {...it} __index={index} __href={`${import.meta.env.BASE_URL}${props.id}/${it.id}`} />
           )} />
         </ul>
       </ProjectSection>
