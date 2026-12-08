@@ -15,11 +15,11 @@ const props = Astro.props as Props
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" href="./favicon.png" />
+		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.png`} />
 		<meta name="generator" content={Astro.generator} />
-		<link href="./base.css" rel="stylesheet">
+		<link href={`${import.meta.env.BASE_URL}base.css`} rel="stylesheet">
 		<title>Duck's project index</title>
-		<link rel="preload" href="./SourGummy.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={`${import.meta.env.BASE_URL}SourGummy.woff2`} as="font" type="font/woff2" crossorigin />
 		<For each={props.preloadImages} children={(imageFile) => {
 			if (!imageFile) return
 			
