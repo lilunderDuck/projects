@@ -12,7 +12,7 @@ update_assets:
   bun src/main.tsx
   cp -r ./src/assets ./docs
 
-build:
+build: discover
   NODE_ENV=production bun run build
 
 why: update_assets

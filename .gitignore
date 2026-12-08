@@ -40,3 +40,4 @@ pnpm-debug.log*
 
 src/public/assets
 discovery.json
+docs/.vite
