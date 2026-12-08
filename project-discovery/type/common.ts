@@ -1,10 +1,11 @@
 import type { ZodObject } from "zod"
 import path from "node:path"
-import { copyFileSync, readdirSync } from "node:fs"
+import { copyFileSync, readdirSync, readFileSync } from "node:fs"
 // ...
-import { isFileOrDirExist, readFile } from "../files"
-import { getProjectLongDescription, parseOtherMarkdownPage } from "../markdownPages"
+import { isFileOrDirExist } from "../files"
+import { parseOtherMarkdownPage } from "../markdownPages"
 import type { AnyProject, MarkdownPage } from "../../common"
+import { createHash } from "node:crypto"
 
 export interface ProjectTypeEventLifeCycle<T> {
   type: number
@@ -71,10 +72,12 @@ function copyAssetIfNeeds(dotDuckPath: string, iconName?: string) {
     return iconName // don't copy
   }
 
+  const fileToCopy = `${dotDuckPath}/assets/${iconName}`
   const ext = path.extname(iconName)
-  const noDuplicate = Math.random().toString(36).substring(2, 10)
+  // good enough hash for filename, don't @me.
+  const noDuplicate = createHash('md5').update(readFileSync(fileToCopy)).digest('hex').substring(0, 10)
   const outputFile = `${noDuplicate}${ext}`
 
-  copyFileSync(`${dotDuckPath}/assets/${iconName}`, `./src/public/assets/${outputFile}`)
+  copyFileSync(fileToCopy, `./src/public/assets/${outputFile}`)
   return outputFile
 }
