@@ -31,6 +31,7 @@ const params = Astro.params
 ---
 
 <Layout bodyClass="page__noScrollbar">
+  <link slot="headers" href={`${import.meta.env.BASE_URL}no.css`} rel="stylesheet">
   <!-- Brute force resolving root url, should be good enough -->
   <BackToHomeButton href={`${import.meta.env.BASE_URL}${params.projectId}`} label='Back to group project' />
   <ProjectPage {...props} />
